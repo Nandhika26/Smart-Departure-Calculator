@@ -1,0 +1,16 @@
+flowchart TD
+    A([MULAI]) --> B[/Input jam masuk kerja HH:MM/]
+    B --> C[/Input estimasi durasi perjalanan/]
+    C --> D[/Input waktu antisipasi kemacetan/]
+    D --> E{Apakah semua input valid?}
+    E -- Tidak --> F[/Tampilkan pesan kesalahan/]
+    F --> Z([SELESAI])
+    E -- Ya --> G[Konversi jam masuk ke menit]
+    G --> H[Hitung total durasi perjalanan]
+    H --> I[Kurangi jam masuk dengan total durasi]
+    I --> J{Apakah hasil kurang dari 0?}
+    J -- Ya --> K[Tambahkan 1440 menit]
+    J -- Tidak --> L[Konversi hasil ke format HH:MM]
+    K --> L
+    L --> M[/Tampilkan rekomendasi waktu berangkat/]
+    M --> Z
